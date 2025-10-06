@@ -1,0 +1,209 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const arrayCards = [
+  {
+    title: 'particle-five-sides-to-move',
+    link: 'https://www.npmjs.com/package/particle-five-sides-to-move',
+    localImage: '/assets/particle-five-sides-to-move.avif',
+    id: '001'
+  },
+  {
+    title: 'astro-background-letters',
+    link: 'https://www.npmjs.com/package/astro-background-letters',
+    localImage: '/assets/astro-background-letters.avif',
+    id: '002'
+  },
+  {
+    title: 'mouse-blend-brightness-effect',
+    link: 'https://www.npmjs.com/package/mouse-blend-brightness-effect',
+    localImage: '/assets/mouse-blend-brightness-effect.avif',
+    id: '003'
+  },
+  {
+    title: 'astro-100-stellar-color-particles',
+    link: 'https://www.npmjs.com/package/astro-100-stellar-color-particles',
+    localImage: '/assets/astro-100-stellar-color-particles.avif',
+    id: '004'
+  },
+  {
+    title: 'astro-chroma-particles',
+    link: 'https://www.npmjs.com/package/astro-chroma-particles',
+    localImage: '/assets/astro-chroma-particles.avif',
+    id: '005'
+  },
+  {
+    title: 'blend-particles-difference',
+    link: 'https://www.npmjs.com/package/blend-particles-difference',
+    localImage: '/assets/blend-particles-difference.avif',
+    id: '006'
+  },
+  {
+    title: 'particle-with-eight-directions',
+    link: 'https://www.npmjs.com/package/particle-with-eight-directions',
+    localImage: '/assets/particle-with-eight-directions.avif',
+    id: '007'
+  },
+  {
+    title: 'particle-with-ten-directions',
+    link: 'https://www.npmjs.com/package/particle-with-ten-directions',
+    localImage: '/assets/particle-with-ten-directions.avif',
+    id: '008'
+  },
+  {
+    title: 'plint-line-follower',
+    link: 'https://www.npmjs.com/package/plint-line-follower',
+    localImage: '/assets/plint-line-follower.avif',
+    id: '009'
+  },
+  {
+    title: 'astro-mouse-chispitas',
+    link: 'https://www.npmjs.com/package/astro-mouse-chispitas',
+    localImage: '/assets/astro-mouse-chispitas.avif',
+    id: '010'
+  },
+  {
+    title: 'image-multi-pixel-spare',
+    link: 'https://www.npmjs.com/package/image-multi-pixel-spare',
+    localImage: '/assets/image-multi-pixel-spare.avif',
+    id: '011'
+  },
+  {
+    title: 'scroll-plane-hero',
+    link: 'https://www.npmjs.com/package/scroll-plane-hero',
+    localImage: '/assets/scroll-plane-hero.avif',
+    id: '012'
+  },
+  {
+    title: 'astro-fortune-wheel',
+    link: 'https://www.npmjs.com/package/astro-fortune-wheel',
+    localImage: '/assets/astro-fortune-wheel.avif',
+    id: '013'
+  },
+  {
+    title: 'inverted-chaflan-card',
+    link: 'https://www.npmjs.com/package/inverted-chaflan-card',
+    localImage: '/assets/inverted-chaflan-card.avif',
+    id: '014'
+  },
+  {
+    title: 'scroll-clip-path',
+    link: 'https://www.npmjs.com/package/scroll-clip-path',
+    localImage: '/assets/scroll-clip-path.avif',
+    id: '015'
+  },
+  {
+    title: 'cyclic-firell-animation',
+    link: 'https://www.npmjs.com/package/cyclic-firell-animation',
+    localImage: '/assets/cyclic-firell-animation.avif',
+    id: '016'
+  },
+  {
+    title: 'astro-custom-parallax-scroll',
+    link: 'https://www.npmjs.com/package/astro-custom-parallax-scroll',
+    localImage: '/assets/astro-custom-parallax-scroll.avif',
+    id: '017'
+  },
+  {
+    title: 'pixel-background-powder',
+    link: 'https://www.npmjs.com/package/pixel-background-powder',
+    localImage: '/assets/pixel-background-powder.avif',
+    id: '018'
+  },
+  {
+    title: 'move-position-hero-image',
+    link: 'https://www.npmjs.com/package/move-position-hero-image',
+    localImage: '/assets/move-position-hero-image.avif',
+    id: '019'
+  },
+  {
+    title: 'simple-two-images-parallax',
+    link: 'https://www.npmjs.com/package/simple-two-images-parallax',
+    localImage: '/assets/simple-two-images-parallax.avif',
+    id: '020'
+  }
+];
+
+const generarColorHex = (): string =>
+  `#${Math.floor(Math.random() * 0xffffff)
+    .toString(16)
+    .padStart(6, '0')}`;
+---
+
+<section class='am-container-cards'>
+  {
+    arrayCards.map(({ id, localImage, link, title }) => (
+      <aside
+        title={title}
+        style={`--color: ${generarColorHex()}`}
+        class='card'
+        data-anchor={link}
+      >
+        <img src={baseUrl(localImage)} alt={title} class='am-img' />
+      </aside>
+    ))
+  }
+</section>
+
+<script>
+  document.addEventListener('click', e => {
+    const target = e.target as HTMLElement;
+    if (target.matches('.card') || target.matches('.card *')) {
+      const card = target.closest('.card') as HTMLElement;
+      const anchor = card.dataset.anchor;
+      if (anchor) window.open(anchor, '_blank');
+    }
+  });
+</script>
+
+<style>
+  .am-img {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    object-fit: cover;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .am-container-cards {
+    min-height: 100vh;
+    display: grid;
+    padding: 2.2vmax;
+    gap: 2.2vmax;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17vmax, 1fr));
+    place-content: center;
+    place-items: center;
+
+    .card {
+      width: 15vmax;
+      height: 10vmax;
+      background-color: var(--color);
+      background-image: radial-gradient(circle, black, transparent, transparent);
+      background-size: 0.15vmax 0.15vmax;
+      position: relative;
+      cursor: pointer;
+
+      &::before {
+        content: '';
+        position: absolute;
+        --size: 1.7vmax;
+        width: var(--size);
+        right: calc(var(--size) * -1);
+        height: 100%;
+        top: 0;
+        background-color: color-mix(in srgb, var(--color) 50%, black 50%);
+        clip-path: polygon(0 0, 100% 20%, 100% 100%, 0 100%);
+        background-image: radial-gradient(
+          circle,
+          #0005,
+          transparent,
+          transparent
+        );
+        background-size: 0.15vmax 0.15vmax;
+      }
+    }
+  }
+</style>

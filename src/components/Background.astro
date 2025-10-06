@@ -1,0 +1,208 @@
+<canvas id='canvas'></canvas>
+
+<style>
+  #canvas {
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    inset: 0;
+  }
+</style>
+
+<script>
+  //@ts-nocheck
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  const palette = [
+    'hsl(180, 85%, 35%)',
+    'hsl(210, 80%, 45%)',
+    'hsl(240, 75%, 55%)',
+    'hsl(270, 70%, 65%)',
+    'hsl(0, 65%, 75%)',
+    'hsl(30, 60%, 85%)'
+  ];
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function drawBrushStroke(x, y, width, height, color, angle, complexity = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+
+    const gradient = ctx.createLinearGradient(-width / 2, 0, width / 2, 0);
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(1, 'rgba(255,255,255,0)');
+
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(-width / 2, 0);
+
+    for (let i = 0; i < complexity; i++) {
+      const cp1x = random(-width / 2, width / 2);
+      const cp1y = random(-height, height);
+      const cp2x = random(-width / 2, width / 2);
+      const cp2y = random(-height, height);
+      const endX = random(-width / 2, width / 2);
+      const endY = random(-height / 2, height / 2);
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, endX, endY);
+    }
+
+    ctx.bezierCurveTo(
+      width / 4,
+      height / 2,
+      -width / 4,
+      -height / 2,
+      -width / 2,
+      0
+    );
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawSplatter(x, y, size, color) {
+    ctx.fillStyle = color;
+    for (let i = 0; i < 15; i++) {
+      const splatterX = x + random(-size, size);
+      const splatterY = y + random(-size, size);
+      const splatterSize = random(1, size / 3);
+      ctx.beginPath();
+      ctx.arc(splatterX, splatterY, splatterSize, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawTexture(color, density) {
+    ctx.fillStyle = color;
+    for (let i = 0; i < density; i++) {
+      const x = random(0, canvas.width);
+      const y = random(0, canvas.height);
+      const size = random(0.5, 2);
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawWatercolorEdge(x, y, radius, color) {
+    ctx.save();
+    ctx.globalAlpha = 0.3;
+    ctx.fillStyle = color;
+
+    for (let i = 0; i < 20; i++) {
+      const angle = random(0, Math.PI * 2);
+      const distance = random(0.8 * radius, 1.2 * radius);
+      const xOffset = Math.cos(angle) * distance;
+      const yOffset = Math.sin(angle) * distance;
+
+      ctx.beginPath();
+      ctx.arc(x + xOffset, y + yOffset, random(5, 20), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function generatePainting() {
+    const gradient = ctx.createRadialGradient(
+      canvas.width / 2,
+      canvas.height / 2,
+      0,
+      canvas.width / 2,
+      canvas.height / 2,
+      canvas.width / 2
+    );
+    gradient.addColorStop(0, palette[5]);
+    gradient.addColorStop(0.7, palette[4]);
+    gradient.addColorStop(1, palette[3]);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    drawTexture('rgba(255,255,255,0.1)', (canvas.width * canvas.height) / 160);
+
+    for (let i = 0; i < 5; i++) {
+      const x = random(0, canvas.width);
+      const y = random(0, canvas.height);
+      const radius = random(canvas.width * 0.1, canvas.width * 0.3);
+      const color = palette[Math.floor(random(0, 3))];
+      drawWatercolorEdge(x, y, radius, color);
+    }
+
+    for (let i = 0; i < 30; i++) {
+      const x = random(0, canvas.width);
+      const y = random(0, canvas.height);
+      const width = random(canvas.width * 0.2, canvas.width * 0.4);
+      const height = random(canvas.height * 0.05, canvas.height * 0.1);
+      const color = palette[Math.floor(random(0, 3))];
+      const angle = random(0, Math.PI * 2);
+      drawBrushStroke(x, y, width, height, color, angle, 3);
+    }
+
+    // Medium brush strokes
+    for (let i = 0; i < 60; i++) {
+      const x = random(0, canvas.width);
+      const y = random(0, canvas.height);
+      const width = random(canvas.width * 0.1, canvas.width * 0.2);
+      const height = random(canvas.height * 0.025, canvas.height * 0.05);
+      const color = palette[Math.floor(random(0, 4))];
+      const angle = random(0, Math.PI * 2);
+      drawBrushStroke(x, y, width, height, color, angle, 2);
+    }
+
+    // Small brush strokes
+    for (let i = 0; i < 120; i++) {
+      const x = random(0, canvas.width);
+      const y = random(0, canvas.height);
+      const width = random(canvas.width * 0.04, canvas.width * 0.1);
+      const height = random(canvas.height * 0.00625, canvas.height * 0.03125);
+      const color = palette[Math.floor(random(0, 5))];
+      const angle = random(0, Math.PI * 2);
+      drawBrushStroke(x, y, width, height, color, angle, 1);
+    }
+
+    // Paint splatters
+    for (let i = 0; i < 80; i++) {
+      const x = random(0, canvas.width);
+      const y = random(0, canvas.height);
+      const size = random(canvas.width * 0.015, canvas.width * 0.04);
+      const color = palette[Math.floor(random(0, 5))];
+      drawSplatter(x, y, size, color);
+    }
+
+    // Fine details
+    for (let i = 0; i < 200; i++) {
+      const x = random(0, canvas.width);
+      const y = random(0, canvas.height);
+      const width = random(canvas.width * 0.01, canvas.width * 0.03);
+      const height = random(canvas.height * 0.0025, canvas.height * 0.01);
+      const color = palette[Math.floor(random(0, 6))];
+      const angle = random(0, Math.PI * 2);
+      drawBrushStroke(x, y, width, height, color, angle, 1);
+    }
+
+    // Canvas texture overlay
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = 'rgba(245, 235, 225, 0.3)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = 'source-over';
+
+    // Final texture layer
+    drawTexture('rgba(0,0,0,0.1)', (canvas.width * canvas.height) / 100);
+  }
+
+  function resizeCanvas() {
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    canvas.width = width;
+    canvas.height = height;
+
+    generatePainting();
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+</script>
